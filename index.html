@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اليوم العالمي للرياضيات - إشراف الأستاذة معاليم خديجة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --black: #000000;
+            --dark: #111111;
+            --darker: #0A0A0A;
+            --yellow: #FFD700;
+            --gold: #FFC107;
+            --light-yellow: #FFF9C4;
+            --white: #FFFFFF;
+            --gray: #2A2A2A;
+            --light-gray: #3A3A3A;
+            --section-padding: 100px 0;
+        }
+        
+        body {
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Header & Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .nav-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--yellow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--yellow);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--yellow);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .contact-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .contact-header i {
+            color: var(--yellow);
+        }
+        
+        .contact-header a {
+            color: var(--light-yellow);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, var(--darker) 0%, var(--black) 100%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-text {
+            max-width: 600px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--yellow), var(--light-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .supervision-badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid var(--yellow);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--light-yellow);
+        }
+        
+        .contact-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid var(--yellow);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--light-yellow);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .contact-badge:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--black);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--yellow);
+            margin-top: 1.5rem;
+            margin-left: 1rem;
+        }
+        
+        .cta-button:hover {
+            background: transparent;
+            color: var(--yellow);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+        
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .pi-animation {
+            font-size: 8rem;
+            font-weight: bold;
+            color: var(--yellow);
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        /* Sections Common Styles */
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--yellow);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background: var(--yellow);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Supervision Section */
+        .supervision-section {
+            background: var(--darker);
+        }
+        
+        .supervision-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .teacher-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+        
+        .teacher-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(45deg, var(--yellow), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--black);
+            border: 3px solid var(--yellow);
+        }
+        
+        .teacher-name {
+            font-size: 1.8rem;
+            color: var(--yellow);
+            margin-bottom: 0.5rem;
+        }
+        
+        .teacher-role {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .contact-info h4 {
+            color: var(--yellow);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .contact-method:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateX(-5px);
+        }
+        
+        .contact-method i {
+            color: var(--yellow);
+            font-size: 1.2rem;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .contact-method a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-method a:hover {
+            color: var(--light-yellow);
+        }
+        
+        .students-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .student-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .student-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 215, 0, 0.3);
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background: linear-gradient(45deg, var(--light-yellow), var(--yellow));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--black);
+        }
+        
+        .student-name {
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+        
+        .student-role {
+            font-size: 0.9rem;
+            color: var(--light-yellow);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+        }
+        
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--yellow);
+        }
+        
+        .feature i {
+            font-size: 1.5rem;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .feature h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+        
+        /* Pi Section */
+        .pi-section {
+            background: var(--darker);
+        }
+        
+        .pi-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .pi-visual {
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .pi-formula {
+            font-size: 3rem;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .pi-digits {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            direction: ltr;
+            text-align: center;
+        }
+        
+        .pi-properties {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .property {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .property:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .property i {
+            font-size: 2rem;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+        }
+        
+        /* Scientists Section */
+        .scientists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .scientist-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .scientist-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 215, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .scientist-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .scientist-info {
+            padding: 1.5rem;
+        }
+        
+        .scientist-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--yellow);
+        }
+        
+        .scientist-era {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .scientist-achievements {
+            list-style-type: none;
+        }
+        
+        .scientist-achievements li {
+            margin-bottom: 0.5rem;
+            padding-right: 1.5rem;
+            position: relative;
+        }
+        
+        .scientist-achievements li::before {
+            content: '•';
+            color: var(--yellow);
+            position: absolute;
+            right: 0;
+        }
+        
+        /* Activities Section */
+        .activities-section {
+            background: var(--darker);
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .activity-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+        
+        .activity-icon {
+            font-size: 3rem;
+            color: var(--yellow);
+            margin-bottom: 1.5rem;
+        }
+        
+        .activity-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+        .activity-desc {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: var(--darker);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-yellow);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: var(--white);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--yellow);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .submit-btn {
+            background: var(--yellow);
+            color: var(--black);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .footer-content {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: var(--yellow);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+        
+        .footer-heading {
+            font-size: 1.2rem;
+            color: var(--yellow);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style-type: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--yellow);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .contact-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--yellow);
+            color: var(--black);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        
+        .contact-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content, .about-content, .pi-content, .supervision-content, .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-text {
+                text-align: center;
+                max-width: 100%;
+            }
+            
+            .about-features, .pi-properties {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .contact-header {
+                margin-top: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .scientists-grid, .activities-grid, .students-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .contact-float {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Canvas for Background Effects */
+        #background-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="background-canvas"></canvas>
+    
+    <!-- زر عائم للاتصال -->
+    <a href="tel:+213671646248" class="contact-float">
+        <i class="fas fa-phone"></i>
+    </a>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-square-root-alt"></i>
+                <span>رياضيات</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#supervision">الإشراف</a>
+                <a href="#about">عن اليوم</a>
+                <a href="#pi">العدد π</a>
+                <a href="#scientists">العلماء</a>
+                <a href="#activities">الأنشطة</a>
+                <a href="#contact">اتصل بنا</a>
+            </div>
+            <div class="contact-header">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+213671646248">+213 671 646 248</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">اليوم العالمي للرياضيات</h1>
+                <p class="hero-subtitle">احتفال عالمي يقام في 14 مارس من كل عام للتعريف بجمال الرياضيات وأهميتها في حياتنا اليومية وتطوير المجتمعات.</p>
+                <div class="supervision-badge">
+                    <i class="fas fa-user-graduate"></i>
+                    تحت إشراف الأستاذة معاليم خديجة
+                </div>
+                <a href="https://wa.me/213671646248" class="contact-badge" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    تواصل معنا: +213 671 646 248
+                </a>
+                <a href="#supervision" class="cta-button">تعرف على الفريق <i class="fas fa-arrow-left"></i></a>
+            </div>
+            <div class="hero-visual">
+                <div class="pi-animation" id="piAnimation">π</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Supervision Section -->
+    <section class="section supervision-section" id="supervision">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">فريق العمل والإشراف</h2>
+                <p class="section-subtitle">مشروع تحت إشراف الأستاذة معاليم خديجة - قسم 2تر ثانوية قدور حشاشنة</p>
+            </div>
+            <div class="supervision-content">
+                <div class="teacher-card">
+                    <div class="teacher-avatar">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="teacher-name">الأستاذة معاليم خديجة</h3>
+                    <p class="teacher-role">مشرفة المشروع - أستاذة الرياضيات</p>
+                    <p>مشرفة مادة الرياضيات بقسم الثانية ثانوي بمؤسسة قدور حشاشنة الثانوية. حاصلة على شهادة الماستر في الرياضيات التطبيقية، ومهتمة بأساليب التدريس الحديثة وتطوير المناهج التعليمية.</p>
+                    
+                    <div class="contact-info">
+                        <h4>وسائل التواصل:</h4>
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:+213671646248">+213 671 646 248</a>
+                            </div>
+                            <div class="contact-method">
+                                <i class="fab fa-whatsapp"></i>
+                                <a href="https://wa.me/213671646248" target="_blank">واتساب</a>
+                            </div>
+                            <div class="contact-method">
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:contact@example.com">البريد الإلكتروني</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="students-info">
+                    <h3 style="color: var(--yellow); margin-bottom: 2rem; text-align: center;">طلبة القسم 2تر</h3>
+                    <div class="students-list">
+                        <div class="student-card">
+                            <div class="student-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h4 class="student-name">فلاح إسلام</h4>
+                            <p class="student-role">منفذ المشروع</p>
+                        </div>
+                        <div class="student-card">
+                            <div class="student-avatar">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4 class="student-name">مجموعة العمل</h4>
+                            <p class="student-role">طلبة 2تر</p>
+                        </div>
+                        <div class="student-card">
+                            <div class="student-avatar">
+                                <i class="fas fa-school"></i>
+                            </div>
+                            <h4 class="student-name">ثانوية قدور حشاشنة</h4>
+                            <p class="student-role">المؤسسة التعليمية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">عن اليوم العالمي للرياضيات</h2>
+                <p class="section-subtitle">تعرف على أهمية هذا اليوم العالمي وأهدافه</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>اليوم العالمي للرياضيات هو احتفال عالمي يُقام في 14 مارس من كل عام، ويهدف إلى تعزيز الوعي بأهمية الرياضيات في حياتنا اليومية وتطوير المجتمعات. تم اختيار هذا التاريخ لأنه يُكتب بالأرقام الأمريكية كـ 3/14، وهو ما يتوافق مع القيمة التقريبية للعدد π (3.14).</p>
+                    <p>تُنظم في هذا اليوم فعاليات متنوعة في جميع أنحاء العالم تشمل مسابقات رياضية، محاضرات علمية، وعروض تفاعلية تبرز جمال الرياضيات وتطبيقاتها العملية في مختلف المجالات من الفن إلى التكنولوجيا.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-globe"></i>
+                            <h4>عالمية</h4>
+                            <p>يُحتفل به في جميع أنحاء العالم</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <h4>مشاركة مجتمعية</h4>
+                            <p>يشجع على مشاركة جميع الفئات العمرية</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>إبداع</h4>
+                            <p>يعرض الجانب الإبداعي في الرياضيات</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-rocket"></i>
+                            <h4>تطبيقات عملية</h4>
+                            <p>يبرز التطبيقات العملية للرياضيات</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="pi-visual">
+                        <div class="pi-formula">π = 3.14</div>
+                        <p class="pi-digits">14 مارس → 3/14</p>
+                        <p>العلاقة بين تاريخ الاحتفال والعدد π</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pi Section -->
+    <section class="section pi-section" id="pi">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">العدد π (باي)</h2>
+                <p class="section-subtitle">ثابت رياضي يمثل النسبة بين محيط الدائرة وقطرها</p>
+            </div>
+            <div class="pi-content">
+                <div class="pi-visual">
+                    <div class="pi-formula">π = C ÷ d</div>
+                    <p>حيث C هو محيط الدائرة وd هو قطرها</p>
+                    <div class="pi-digits" id="piDigits">3.14159265358979323846264338327950288419716939937510...</div>
+                </div>
+                <div class="pi-info">
+                    <h3>خصائص العدد π</h3>
+                    <p>العدد π هو ثابت رياضي يمثل النسبة بين محيط الدائرة وقطرها. وهو عدد غير نسبي، مما يعني أنه لا يمكن كتابته على شكل كسر بسيط، وله عدد لا نهائي من الأرقام بعد الفاصلة العشرية.</p>
+                    
+                    <div class="pi-properties">
+                        <div class="property">
+                            <i class="fas fa-infinity"></i>
+                            <h4>لا نهائي</h4>
+                            <p>عدد لا نهائي من الأرقام بعد الفاصلة</p>
+                        </div>
+                        <div class="property">
+                            <i class="fas fa-calculator"></i>
+                            <h4>غير نسبي</h4>
+                            <p>لا يمكن كتابته على شكل كسر بسيط</p>
+                        </div>
+                        <div class="property">
+                            <i class="fas fa-shapes"></i>
+                            <h4>متسامٍ</h4>
+                            <p>لا يحقق أي معادلة جبرية</p>
+                        </div>
+                        <div class="property">
+                            <i class="fas fa-universal-access"></i>
+                            <h4>عالمي</h4>
+                            <p>يظهر في العديد من المجالات</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Scientists Section -->
+    <section class="section" id="scientists">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">عظماء الرياضيات</h2>
+                <p class="section-subtitle">تعرف على أبرز العلماء الذين ساهموا في تطور الرياضيات</p>
+            </div>
+            <div class="scientists-grid">
+                <div class="scientist-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Domenico-Fetti_Archimedes_1620.jpg" alt="أرخميدس" class="scientist-img">
+                    <div class="scientist-info">
+                        <h3 class="scientist-name">أرخميدس</h3>
+                        <p class="scientist-era">(287-212 ق.م)</p>
+                        <ul class="scientist-achievements">
+                            <li>وضع أسس حساب التكامل والتفاضل</li>
+                            <li>قدم تقديراً دقيقاً للعدد π</li>
+                            <li>اكتشف قانون الطفو (مبدأ أرخميدس)</li>
+                            <li>طور مفهوم اللانهاية في الرياضيات</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="scientist-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Al-Khwarizmi_portrait.png" alt="الخوارزمي" class="scientist-img">
+                    <div class="scientist-info">
+                        <h3 class="scientist-name">الخوارزمي</h3>
+                        <p class="scientist-era">(780-850م)</p>
+                        <ul class="scientist-achievements">
+                            <li>مؤسس علم الجبر</li>
+                            <li>قدم النظام العشري في الرياضيات</li>
+                            <li>طور مفهوم الخوارزميات</li>
+                            <li>أسس علم المثلثات الحديث</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="scientist-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/GodfreyKneller-IsaacNewton-1689.jpg" alt="إسحاق نيوتن" class="scientist-img">
+                    <div class="scientist-info">
+                        <h3 class="scientist-name">إسحاق نيوتن</h3>
+                        <p class="scientist-era">(1643-1727)</p>
+                        <ul class="scientist-achievements">
+                            <li>وضع أسس حساب التفاضل والتكامل</li>
+                            <li>قانون الجذب العام</li>
+                            <li>قوانين الحركة الثلاث</li>
+                            <li>طور نظرية ذات الحدين</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Activities Section -->
+    <section class="section activities-section" id="activities">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">أنشطة الاحتفال</h2>
+                <p class="section-subtitle">طرق متنوعة للاحتفال باليوم العالمي للرياضيات</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="activity-title">مسابقات رياضية</h3>
+                    <p class="activity-desc">تنظيم مسابقات بين الطلاب في حل المسائل الرياضية المعقدة</p>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="activity-title">محاضرات علمية</h3>
+                    <p class="activity-desc">عقد محاضرات عن أهمية الرياضيات وتطبيقاتها العملية</p>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="activity-title">عروض عملية</h3>
+                    <p class="activity-desc">عروض تفاعلية تظهر جمال الرياضيات في الحياة اليومية</p>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="activity-title">تحديات حل المسائل</h3>
+                    <p class="activity-desc">تحديات جماعية وفردية لحو مسائل رياضية مبتكرة</p>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="activity-title">ورش عمل</h3>
+                    <p class="activity-desc">ورش عمل عن تاريخ الرياضيات وعلمائها وإنجازاتهم</p>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="activity-title">فنون رياضية</h3>
+                    <p class="activity-desc">استكشاف الجانب الفني في الرياضيات والأشكال الهندسية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">اتصل بنا</h2>
+                <p class="section-subtitle">نحن هنا للإجابة على استفساراتكم وتلقي ملاحظاتكم</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 style="color: var(--yellow); margin-bottom: 2rem;">معلومات التواصل</h3>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>الهاتف:</strong><br>
+                                <a href="tel:+213671646248">+213 671 646 248</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>واتساب:</strong><br>
+                                <a href="https://wa.me/213671646248" target="_blank">+213 671 646 248</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>البريد الإلكتروني:</strong><br>
+                                <a href="mailto:contact@example.com">contact@example.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>المؤسسة:</strong><br>
+                                ثانوية قدور حشاشنة
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="color: var(--yellow); margin-bottom: 2rem;">أرسل رسالة</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-square-root-alt"></i>
+                    اليوم العالمي للرياضيات
+                </div>
+                <p class="footer-desc">الرياضيات ليست مجرد أرقام ومعادلات، بل هي لغة الكون التي تساعدنا على فهم العالم من حولنا. والاحتفال باليوم العالمي للرياضيات يمثل فرصة لتقدير هذا العلم الرائع.</p>
+                <div class="contact-info" style="background: transparent; border: none; padding: 0; margin-bottom: 1.5rem;">
+                    <div class="contact-method">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+213671646248">+213 671 646 248</a>
+                    </div>
+                </div>
+                <div class="credits">
+                    <p style="color: var(--yellow); margin-bottom: 0.5rem;">إشراف: الأستاذة معاليم خديجة</p>
+                    <p style="color: var(--light-yellow);">تنفيذ: فلاح إسلام - قسم 2تر - ثانوية قدور حشاشنة</p>
+                </div>
+                <div class="social-links">
+                    <a href="https://wa.me/213671646248" class="social-link" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="tel:+213671646248" class="social-link">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-links-container">
+                <h3 class="footer-heading">روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#supervision">الإشراف</a></li>
+                    <li><a href="#about">عن اليوم</a></li>
+                    <li><a href="#pi">العدد π</a></li>
+                    <li><a href="#scientists">العلماء</a></li>
+                    <li><a href="#activities">الأنشطة</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links-container">
+                <h3 class="footer-heading">موارد إضافية</h3>
+                <ul class="footer-links">
+                    <li><a href="#">تاريخ الرياضيات</a></li>
+                    <li><a href="#">تطبيقات الرياضيات</a></li>
+                    <li><a href="#">مسابقات رياضية</a></li>
+                    <li><a href="#">مناهج تعليمية</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 اليوم العالمي للرياضيات. جميع الحقوق محفوظة.</p>
+            <p class="footer-note">مشروع تحت إشراف الأستاذة معاليم خديجة - قسم 2تر - ثانوية قدور حشاشنة</p>
+            <p class="footer-note">للتواصل: <a href="tel:+213671646248" style="color: var(--yellow);">+213 671 646 248</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // تأثير كتابة الرقم π
+        const piFull = "3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679";
+        let currentIndex = 0;
+        const piDigitsElement = document.getElementById('piDigits');
+        
+        function typePi() {
+            if (currentIndex < piFull.length) {
+                piDigitsElement.textContent = piFull.substring(0, currentIndex + 1);
+                currentIndex++;
+                setTimeout(typePi, 100);
+            } else {
+                setTimeout(() => {
+                    currentIndex = 0;
+                    typePi();
+                }, 3000);
+            }
+        }
+        
+        // تأثيرات Canvas للخلفية
+        function initBackground() {
+            const canvas = document.getElementById('background-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const particles = [];
+            const particleCount = 50;
+            
+            // إنشاء الجسيمات
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 3 + 1,
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    speedY: (Math.random() - 0.5) * 0.5,
+                    color: `rgba(255, 215, 0, ${Math.random() * 0.3 + 0.1})`
+                });
+            }
+            
+            // رسم الجسيمات
+            function drawParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                    
+                    // تحديث المواقع
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    
+                    // إعادة تعيين الجسيمات عند الخروج من الشاشة
+                    if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+                });
+                
+                requestAnimationFrame(drawParticles);
+            }
+            
+            drawParticles();
+            
+            // إعادة ضبط الحجم عند تغيير حجم النافذة
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+        
+        // التنقل السلس
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // بدء جميع التأثيرات بعد تحميل الصفحة
+        window.onload = function() {
+            setTimeout(typePi, 1000);
+            initBackground();
+        };
+    </script>
+</body>
+</html>
